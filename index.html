@@ -92,9 +92,9 @@
       { value: "excited", icon: Icons.Heart, bgGradient: "from-pink-500/20 to-rose-500/20", label: "Excited" }
     ];
     const priorityStyles = {
-      high: "from-red-500/20 to-pink-500/20 border-red-500/30",
-      medium: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30",
-      low: "from-green-500/20 to-emerald-500/20 border-green-500/30"
+      high: "from-white/10 to-white/5 border-white/10",
+      medium: "from-white/10 to-white/5 border-white/10",
+      low: "from-white/10 to-white/5 border-white/10"
     };
     const priorityBadge = {
       high: "from-red-500 to-pink-500",
@@ -238,7 +238,7 @@
                 e("select", { value: newReminderPriority, onChange: ev => setNewReminderPriority(ev.target.value), className: "px-3 py-3 rounded-2xl backdrop-blur-xl outline-none bg-white/5 border border-white/10 text-white" },
                   e("option", { value: "high" }, "High"), e("option", { value: "medium" }, "Medium"), e("option", { value: "low" }, "Low")
                 ),
-                e("button", { onClick: addReminder, className: "px-5 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-2xl hover:from-blue-600 hover:to-cyan-600 transition-all shadow-lg flex items-center justify-center" }, e(Icons.Plus))
+                e("button", { onClick: addReminder, className: addButton }, e(Icons.Plus))
               ),
               e("div", { className: "space-y-2 max-h-80 overflow-y-auto pr-2 scrollbar-thin" },
                 reminders.length ? reminders.map(reminder => e("div", { key: reminder.id, className: "flex items-center gap-3 p-4 rounded-2xl backdrop-blur-xl border transition-all bg-gradient-to-r " + (priorityStyles[reminder.priority] || priorityStyles.medium) },
