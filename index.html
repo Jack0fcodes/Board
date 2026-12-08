@@ -200,7 +200,10 @@
       );
 
       return e("div", { className: "min-h-screen relative overflow-hidden transition-all duration-500 bg-black safe-bottom" },
-        e("div", { className: "absolute inset-0 pointer-events-none", style: { background: "radial-gradient(ellipse 78% 62% at 50% 48%, rgba(205,205,205,0.16) 0%, rgba(155,155,155,0.10) 38%, rgba(90,90,90,0.045) 62%, transparent 82%)" } }),
+        e("div", { className: "absolute inset-0 overflow-hidden pointer-events-none" },
+          e("div", { className: "absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-35 bg-zinc-300", style: { transform: "translate(50%, -50%)" } }),
+          e("div", { className: "absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-40 bg-zinc-300", style: { transform: "translate(-50%, 50%)" } })
+        ),
         e("div", { className: "relative z-10 max-w-7xl mx-auto p-6 dashboard-shell safe-top" },
           e("div", { className: "mb-8 flex flex-wrap items-end justify-between gap-4" },
             e("div", null,
