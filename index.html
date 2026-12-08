@@ -103,7 +103,7 @@
     };
     const cardClass = "card backdrop-blur-2xl rounded-3xl p-6 transition-all duration-300 border bg-white/5 border-white/10 shadow-2xl";
     const inputClass = "flex-1 w-full px-4 py-3 rounded-2xl backdrop-blur-xl transition-all outline-none bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:bg-white/10 focus:border-white/20";
-    const addButton = "px-5 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-2xl hover:from-purple-600 hover:to-blue-600 transition-all shadow-lg flex items-center justify-center";
+    const addButton = "px-5 py-3 rounded-2xl border border-white/20 bg-white/15 text-white backdrop-blur-xl hover:bg-white/20 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_14px_rgba(255,255,255,0.06)] flex items-center justify-center";
 
     function Dashboard() {
       const [data, setData] = useState(() => normalizeData(readStorage(STORAGE_KEY, emptyData)));
@@ -227,7 +227,7 @@
               ),
               e("div", { className: "space-y-2 max-h-80 overflow-y-auto pr-2 scrollbar-thin" },
                 todos.length ? todos.map(todo => e("div", { key: todo.id, className: "flex items-center gap-3 p-4 rounded-2xl backdrop-blur-xl transition-all bg-white/5 hover:bg-white/10" },
-                  e("button", { onClick: () => toggleTodo(todo.id), "aria-label": todo.done ? "Mark task incomplete" : "Complete task", className: "w-7 h-7 shrink-0 rounded-full flex items-center justify-center transition-all " + (todo.done ? "bg-gradient-to-r from-purple-500 to-blue-500 shadow-lg" : "bg-white/10 border-2 border-white/20") }, todo.done ? e(Icons.Check) : null),
+                  e("button", { onClick: () => toggleTodo(todo.id), "aria-label": todo.done ? "Mark task incomplete" : "Complete task", className: "w-7 h-7 shrink-0 rounded-full flex items-center justify-center transition-all " + (todo.done ? "bg-white/20 text-white border border-white/30 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_3px_12px_rgba(255,255,255,0.08)]" : "bg-white/10 border-2 border-white/20") }, todo.done ? e(Icons.Check) : null),
                   e("span", { className: "flex-1 break-words " + (todo.done ? "line-through text-gray-500" : "text-white") }, todo.text),
                   e("button", { onClick: () => removeItem("todo", todo, "todos"), "aria-label": "Delete task", className: "shrink-0 text-gray-500 hover:text-red-400 transition" }, e(Icons.Trash2))
                 )) : e("p", { className: "text-sm text-gray-500 py-3 text-center" }, "No tasks yet")
