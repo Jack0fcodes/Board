@@ -256,7 +256,7 @@
               sectionTitle("Habits"),
               e("div", { className: "flex gap-3 mb-5" },
                 e("input", { type: "text", value: newHabit, onChange: ev => setNewHabit(ev.target.value), onKeyDown: ev => ev.key === "Enter" && addHabit(), placeholder: "Add habit...", className: inputClass }),
-                e("button", { onClick: addHabit, className: "px-5 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-2xl hover:from-green-600 hover:to-emerald-600 transition-all shadow-lg flex items-center justify-center" }, e(Icons.Plus))
+                e("button", { onClick: addHabit, className: "px-5 py-3 rounded-2xl border border-white/20 bg-white/15 text-white backdrop-blur-xl hover:bg-white/20 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_14px_rgba(255,255,255,0.06)] flex items-center justify-center" }, e(Icons.Plus))
               ),
               e("div", { className: "space-y-3 max-h-80 overflow-y-auto pr-2 scrollbar-thin" },
                 habits.length ? habits.map(habit => e("div", { key: habit.id, className: "p-4 rounded-2xl backdrop-blur-xl transition-all bg-white/5" },
@@ -265,7 +265,7 @@
                     e("button", { onClick: () => removeItem("habit", habit, "habits"), "aria-label": "Delete habit", className: "shrink-0 text-gray-500 hover:text-red-400 transition" }, e(Icons.Trash2))
                   ),
                   e("div", { className: "grid grid-cols-7 gap-2" },
-                    ["M", "T", "W", "T", "F", "S", "S"].map((day, i) => e("button", { key: i, onClick: () => toggleHabitDay(habit.id, i), "aria-label": "Toggle " + ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i], className: "h-11 rounded-xl font-semibold text-sm transition-all " + (habit.days[i] ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg scale-105" : "bg-white/5 text-gray-400 hover:bg-white/10 border border-white/10") }, day))
+                    ["M", "T", "W", "T", "F", "S", "S"].map((day, i) => e("button", { key: i, onClick: () => toggleHabitDay(habit.id, i), "aria-label": "Toggle " + ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i], className: "h-11 rounded-xl font-semibold text-sm transition-all " + (habit.days[i] ? "bg-white/20 text-white border border-white/30 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_3px_12px_rgba(255,255,255,0.08)] scale-105" : "bg-white/5 text-gray-400 hover:bg-white/10 border border-white/10") }, day))
                   )
                 )) : e("p", { className: "text-sm text-gray-500 py-3 text-center" }, "No habits yet")
               )
