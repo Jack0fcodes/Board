@@ -1,4 +1,4 @@
-const CACHE_NAME = "board-pwa-v3";
+const CACHE_NAME = "board-pwa-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -33,7 +33,7 @@ self.addEventListener("fetch", event => {
   // Keep same-origin navigation and app files available offline.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
