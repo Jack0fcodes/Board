@@ -348,7 +348,7 @@
     // reuse its app shell when the network is unavailable.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=4", { updateViaCache: "none" }).then(registration => {
+        navigator.serviceWorker.register("./sw.js?v=5", { updateViaCache: "none" }).then(registration => {
           registration.update().catch(() => {});
         }).catch(error => {
           console.warn("Board offline support could not be registered:", error);
