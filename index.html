@@ -53,6 +53,8 @@
     const e = React.createElement;
     const STORAGE_KEY = "jack-board-productivity-v1";
     const DELETED_KEY = "jack-board-deleted-v1";
+    const TODO_RESET_KEY = "jack-board-todo-reset-day-v1";
+    const localDayKey = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
 
     const emptyData = { todos: [], reminders: [], habits: [], moodEntries: [] };
     function readStorage(key, fallback) {
@@ -119,6 +121,34 @@
       const [storageError, setStorageError] = useState(false);
 
       const { todos, reminders, habits, moodEntries } = data;
+      useEffect(() => {
+        const archiveExpiredTodos = () => {
+          const today = localDayKey();
+          const lastResetDay = readStorage(TODO_RESET_KEY, today);
+          if (lastResetDay === today) {
+            if (!localStorage.getItem(TODO_RESET_KEY)) localStorage.setItem(TODO_RESET_KEY, today);
+            return;
+          }
+          const resetAt = new Date().toISOString();
+          if (data.todos.length) {
+            setDeleted(current => ({
+              items: [...current.items, ...data.todos.map(item => ({ type: "todo", item, deletedAt: resetAt }))]
+            }));
+          }
+          setData(current => ({ ...current, todos: [] }));
+          localStorage.setItem(TODO_RESET_KEY, today);
+        };
+        archiveExpiredTodos();
+        const interval = window.setInterval(archiveExpiredTodos, 60 * 1000);
+        const handleVisibility = () => { if (document.visibilityState === "visible") archiveExpiredTodos(); };
+        window.addEventListener("focus", archiveExpiredTodos);
+        document.addEventListener("visibilitychange", handleVisibility);
+        return () => {
+          window.clearInterval(interval);
+          window.removeEventListener("focus", archiveExpiredTodos);
+          document.removeEventListener("visibilitychange", handleVisibility);
+        };
+      }, [data.todos]);
       useEffect(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
