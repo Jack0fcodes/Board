@@ -347,8 +347,14 @@
     // Register the service worker so Board can launch from the Home Screen and
     // reuse its app shell when the network is unavailable.
     if ("serviceWorker" in navigator) {
+      let boardReloadingForUpdate = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (boardReloadingForUpdate) return;
+        boardReloadingForUpdate = true;
+        window.location.reload();
+      });
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=5", { updateViaCache: "none" }).then(registration => {
+        navigator.serviceWorker.register("./sw.js?v=6", { updateViaCache: "none" }).then(registration => {
           registration.update().catch(() => {});
         }).catch(error => {
           console.warn("Board offline support could not be registered:", error);
