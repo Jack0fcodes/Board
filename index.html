@@ -124,31 +124,57 @@
       useEffect(() => {
         const archiveExpiredTodos = () => {
           const today = localDayKey();
-          const lastResetDay = readStorage(TODO_RESET_KEY, today);
-          if (lastResetDay === today) {
-            if (!localStorage.getItem(TODO_RESET_KEY)) localStorage.setItem(TODO_RESET_KEY, today);
+          const lastResetDay = localStorage.getItem(TODO_RESET_KEY);
+
+          // First install/migration: establish today's baseline without archiving existing tasks.
+          if (!lastResetDay) {
+            localStorage.setItem(TODO_RESET_KEY, today);
             return;
           }
+          if (lastResetDay === today) return;
+
+          // Read the latest persisted state so a stale React closure cannot miss tasks.
+          const latestData = normalizeData(readStorage(STORAGE_KEY, emptyData));
+          const savedDeleted = readStorage(DELETED_KEY, { items: [] });
+          const deletedItems = Array.isArray(savedDeleted.items) ? savedDeleted.items : [];
           const resetAt = new Date().toISOString();
-          if (data.todos.length) {
-            setDeleted(current => ({
-              items: [...current.items, ...data.todos.map(item => ({ type: "todo", item, deletedAt: resetAt }))]
-            }));
+          const nextDeleted = {
+            items: [...deletedItems, ...latestData.todos.map(item => ({
+              type: "todo",
+              item,
+              deletedAt: resetAt
+            }))]
+          };
+          const nextData = { ...latestData, todos: [] };
+
+          // Persist the archive and empty list before advancing the reset marker.
+          try {
+            localStorage.setItem(DELETED_KEY, JSON.stringify(nextDeleted));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
+            localStorage.setItem(TODO_RESET_KEY, today);
+            setDeleted(nextDeleted);
+            setData(nextData);
+          } catch (error) {
+            console.error("Could not complete daily To Do reset:", error);
+            setStorageError(true);
           }
-          setData(current => ({ ...current, todos: [] }));
-          localStorage.setItem(TODO_RESET_KEY, today);
         };
+
         archiveExpiredTodos();
-        const interval = window.setInterval(archiveExpiredTodos, 60 * 1000);
-        const handleVisibility = () => { if (document.visibilityState === "visible") archiveExpiredTodos(); };
+        const interval = window.setInterval(archiveExpiredTodos, 30 * 1000);
+        const handleVisibility = () => {
+          if (document.visibilityState === "visible") archiveExpiredTodos();
+        };
         window.addEventListener("focus", archiveExpiredTodos);
         document.addEventListener("visibilitychange", handleVisibility);
+        window.addEventListener("pageshow", archiveExpiredTodos);
         return () => {
           window.clearInterval(interval);
           window.removeEventListener("focus", archiveExpiredTodos);
           document.removeEventListener("visibilitychange", handleVisibility);
+          window.removeEventListener("pageshow", archiveExpiredTodos);
         };
-      }, [data.todos]);
+      }, []);
       useEffect(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
